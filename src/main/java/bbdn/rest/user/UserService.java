@@ -31,7 +31,7 @@ public class UserService {
 	private Logger log = null;
 
 	/**
-	 * This is the constuctor, which essentially just sets up logging.
+	 * This is the constructor, which essentially just sets up logging.
 	 */
 	public UserService () {
 		System.setProperty(org.slf4j.impl.SimpleLogger.DEFAULT_LOG_LEVEL_KEY, "TRACE");
@@ -39,7 +39,7 @@ public class UserService {
 	}
 
 	/**
-	 * Create a term. This is a POST /learn/api/public/v1/terms.
+	 * Create a user. This is a POST /learn/api/public/v1/users.
 	 * @param term: A @see #Term object to be created.
 	 * @param fields: a string array containing any fields to filter the returned data.
 	 * @return The @see #Term object returned from the API call.
@@ -55,7 +55,7 @@ public class UserService {
 	}
 
 	/**
-	 * Read an individual term. Calls GET /learn/api/public/v1/term/[idtype:]id
+	 * Read an individual user. Calls GET /learn/api/public/v1/users/[idtype:]id
 	 * @param ids: An array of @see BbID objects that tells us the @see #BbDef.IDType, the @see #BbDef.IDName, and the actual id to
 	 *							fill out the URL above.
 	 * @param fields: a string array containing any fields to filter the returned data.
@@ -72,7 +72,7 @@ public class UserService {
 	}
 
 	/**
-	 * Read all terms. Calls GET /learn/api/public/v1/terms
+	 * Read all users. Calls GET /learn/api/public/v1/users
 	 * @param options: A @see TermOptions objects that provides and query parameters to filter the results.
 	 * @param fields: a string array containing any fields to filter the returned data.
 	 * @return An array of @see #Term objects returned from the API call.
@@ -92,7 +92,7 @@ public class UserService {
 	}
 
 	/**
-	 * Update a term. Calls PATCH /learn/api/public/v1/terms/[idtype:]id
+	 * Update a user. Calls PATCH /learn/api/public/v1/users/[idtype:]id
 	 * @param term: a @see #Term object containing the updated values.
 	 * @param ids: An array of @see BbID objects that tells us the @see #BbDef.IDType, the @see #BbDef.IDName, and the actual id to
 	 *							fill out the URL above.
@@ -110,7 +110,7 @@ public class UserService {
 	}
 
 	/**
-	 * Delete a term. Calls DELETE /learn/api/public/v1/terms/[idtype:]id
+	 * Delete a user. Calls DELETE /learn/api/public/v1/users/[idtype:]id
 	 * @param ids: An array of @see BbID objects that tells us the @see #BbDef.IDType, the @see #BbDef.IDName, and the actual id to
 	 *							fill out the URL above.
 	 * @return boolean indicating success of the deletion. True = deleted, False = not deleted.

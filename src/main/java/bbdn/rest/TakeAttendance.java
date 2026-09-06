@@ -129,12 +129,12 @@ public class TakeAttendance {
 		// This returns the coursename and the course pk1. Make note of the pk1.
 		if(GET_COURSES) {
 			
-			// Get all of the users course memberships to see what courses they are enrolled in. 
+			// Get all of the user's course memberships to see what courses they are enrolled in. 
 			// In real life, we should use Three legged oauth or LTI to ensure it is an Instructor and
 			// also filter this list to only list the courses this user is an instructor in.
 			List<Membership> myCourses = membershipService.readAllByUserId("userName:" + userName, true);
 
-			// Iterate through the course list and print out relevent details
+			// Iterate through the course list and print out relevant details
 			ListIterator<Membership> courseCursor = myCourses.listIterator();
 			while(courseCursor.hasNext()) {
 				Course curCourse = courseCursor.next().getCourse();
@@ -145,7 +145,7 @@ public class TakeAttendance {
 			}
 		// gradle run -Dexec.args="-m <course pk1>"
 		// This creates a meeting, which is the holder of the attendance records. This would be a class or office hours
-		// It prings out the course roster by username and pk1. Make note of the user's pk1 if you plan to create an 
+		// It prints out the course roster by username and pk1. Make note of the user's pk1 if you plan to create an 
 		// individual attendance record.
 		} else if (GET_MEMBERSHIPS) {
 			
